@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-11-25T18:18:20Z",
+  "description": "No spec subject.\nReady-for: implement\n\nDeliverable: extend `Shampoo.Check.AsyncGlobalState` (or add a sibling check if the message would get muddy) to report `:telemetry.attach/4` and `:telemetry.attach_many/4` in a module whose `use ... async: true` is literally true, when the handler id is a literal that is the same for every test (a string or atom literal with no interpolation and no unique value). Telemetry handlers are VM-wide: a fixed id collides between concurrent tests, and a handler that forwards to `self()` receives events from other tests. The message says to build the id from a unique value, filter events by a per-test reference, and detach in `on_exit`. A scratch probe during adoption reproduced this gap.\n\nVerification: fires on a bad fixture with a literal handler id; silent when the id interpolates or wraps a unique value (`make_ref()`, `System.unique_integer()`, the test name from context), and in `async: false` modules; `:telemetry_test.attach_event_handlers/2` is silent; false-positive count on real suites stated in the PR, since a literal id with an event filter can be correct.\n\nOut of Scope (files): the other checks. Out of Scope (intent): checking that the handler is detached; handlers attached in helpers in other files.\n\nMerge gate: `make all`, strict Credo on the repo, CI green.",
+  "id": "shampoo-klb.3",
+  "labels": [],
+  "parent": "shampoo-klb",
+  "priority": 1,
+  "status": "open",
+  "title": "AsyncGlobalState: flag raw telemetry handlers attached in async tests",
+  "type": "task",
+  "updated_at": "2026-11-25T18:18:20Z"
+}
