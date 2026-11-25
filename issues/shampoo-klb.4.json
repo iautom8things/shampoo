@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-11-25T18:18:30Z",
+  "description": "No spec subject.\nReady-for: implement\n\nDeliverable: extend `Shampoo.Check.ShortReceiveTimeout` (same `min_timeout` param, default 500) to report a `receive do ... after N -\u003e ... end` in a test file when N is a literal integer below the threshold and the `after` branch fails the test (`flunk`, `raise`, `assert false`, or an `assert`/`refute` that cannot pass). That is a hand-written `assert_receive` with a wall-clock deadline, and today neither this check nor `ProcessSleepInTest` sees it: in one adopting suite most wall-clock waits were flagged and the after-only receives were the remainder. The message says to use `assert_receive` with the suite's default timeout.\n\nVerification: fires on a bad fixture; silent when the `after` branch returns a value or passes (a deliberate \"nothing arrived\" wait, the equivalent of a short refute), when `after 0`, and when the timeout is a variable or module attribute; refute forms stay exempt; existing fixtures still pass; false-positive count on real suites stated in the PR.\n\nOut of Scope (files): the other checks. Out of Scope (intent): receive blocks in `test/support`; deciding who sends the awaited message.\n\nMerge gate: `make all`, strict Credo on the repo, CI green.",
+  "id": "shampoo-klb.4",
+  "labels": [],
+  "parent": "shampoo-klb",
+  "priority": 1,
+  "status": "open",
+  "title": "Check: short timeouts in receive ... after blocks",
+  "type": "task",
+  "updated_at": "2026-11-25T18:18:30Z"
+}
