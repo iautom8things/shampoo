@@ -1,0 +1,14 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-11-25T18:17:56Z",
+  "description": "No spec subject.\nReady-for: implement\n\nAdoption of the seven checks in three Phoenix applications showed where they are blind. Measured against the commits just before each cleanup, the checks flagged part of four classes of flaky test and missed three. This epic adds the four gaps that a single file's AST can show. The three classes that cross file boundaries (state leaked between tests, shared unique keys, ETS tables owned in another module) stay with the prose rules.\n\nChildren: one check or extension each. Every child follows the same bar as the first seven: bad and good fixtures, a rule file with `enforced_by`, params documented, the standard two-line disable comment, and a measured false-positive rate on real code before it ships. Release as 0.5.0 when all four land.",
+  "id": "shampoo-klb",
+  "labels": [],
+  "priority": 1,
+  "status": "open",
+  "title": "Next round of Credo checks: gaps found during adoption",
+  "type": "epic",
+  "updated_at": "2026-11-25T18:17:56Z"
+}
