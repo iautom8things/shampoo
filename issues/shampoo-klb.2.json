@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-11-25T18:18:12Z",
+  "description": "No spec subject.\nReady-for: implement\n\nDeliverable: extend `Shampoo.Check.AsyncGlobalState` so that, in a module whose `use ... async: true` is literally true, it also reports `Mimic.set_mimic_global/0,1` and `setup :set_mimic_global`. Global Mimic mode replaces a module for every process in the VM, so an async test that enables it changes what concurrent tests call. The message says to use private mode, or to make the module `async: false` with a comment naming the shared state. A scratch probe during adoption reproduced this gap.\n\nVerification: fires on a new bad fixture for both the call and the `setup :set_mimic_global` form; silent on `set_mimic_private`, on `Mimic.copy/1`, and on the same code in an `async: false` module; the existing AsyncGlobalState tests and fixtures still pass unchanged; false-positive count on real suites stated in the PR.\n\nOut of Scope (files): the other checks. Out of Scope (intent): judging whether a given Mimic stub is safe; modules that inherit async from a case template.\n\nMerge gate: `make all`, strict Credo on the repo, CI green.",
+  "id": "shampoo-klb.2",
+  "labels": [],
+  "parent": "shampoo-klb",
+  "priority": 1,
+  "status": "open",
+  "title": "AsyncGlobalState: flag global Mimic mode in async tests",
+  "type": "task",
+  "updated_at": "2026-11-25T18:18:12Z"
+}
