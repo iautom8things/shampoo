@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-11-25T18:18:05Z",
+  "description": "No spec subject.\nReady-for: implement\n\nDeliverable: a check `Shampoo.Check.UnverifiedReqTestExpect` (or an extension of `UnverifiedMoxExpect` with a param, whichever keeps the messages clear). It reports a test module that calls `Req.Test.expect/2,3` and never reaches `Req.Test.verify!/0,1` or `Req.Test.verify_on_exit!/0,1` through a setup block, `setup :verify_on_exit!` or a case template listed in a param. One issue per module, on the first expect. Why: in one adopting suite the unverified Req.Test expectation was the larger part of the unverified-mock class, and the Mox check cannot see it.\n\nVerification: fires on a new bad fixture and is silent on its good twin; `Req.Test.stub` alone never fires; the disable comment silences it; `make all` green; the false-positive count on at least two real suites is stated in the PR, with each hit classified.\n\nOut of Scope (files): the other checks. Out of Scope (intent): Bypass and Mimic expectations; following helpers into other files.\n\nMerge gate: `make all`, strict Credo on the repo, CI green.",
+  "id": "shampoo-klb.1",
+  "labels": [],
+  "parent": "shampoo-klb",
+  "priority": 1,
+  "status": "open",
+  "title": "Check: Req.Test expectations that are never verified",
+  "type": "task",
+  "updated_at": "2026-11-25T18:18:05Z"
+}
