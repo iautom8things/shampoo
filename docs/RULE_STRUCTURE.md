@@ -1,7 +1,7 @@
 # Rule Structure Reference
 
 This document is the single source of truth for how rules are structured in this
-repo. Both [CONTRIBUTING.md](../CONTRIBUTING.md) and [CLAUDE.md](../CLAUDE.md)
+repo. Both [CONTRIBUTING.md](../CONTRIBUTING.md) and [AGENTS.md](../AGENTS.md)
 reference this document.
 
 ## Directory Layout
